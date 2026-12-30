@@ -170,7 +170,14 @@
             color: var(--accent-red); font-weight: 700; text-align: center; width: 80px !important; background-color: #fef2f2 !important;
         }
 
+        .op-img { position: relative; margin-top: 6px; text-align: center; }
+        .op-img img { max-width: 100%; max-height: 220px; border-radius: 4px; }
+        .op-img button { position: absolute; top: 2px; right: 2px; }
+        .btn-img { background: #64748b; padding: 4px 8px; font-size: 11px; margin-top: 4px; }
+        .op-table td { vertical-align: top; }
+
         @media print {
+            .op-table tr { break-inside: avoid; }
             body { background: white !important; padding: 0; }
             .container { border: none; box-shadow: none; width: 100%; max-width: 100%; padding: 0; }
             .actions-bar, .no-print { display: none !important; }
@@ -195,7 +202,7 @@
         </div>
 
         <div style="display: flex; gap: 10px; align-items: center;">
-            <a href="../index.html" class="btn btn-home">🏠 Menu Principal</a>
+            <a href="https://legros312-cloud.github.io/mon-site-segpa/index.html" class="btn btn-home">🏠 Menu Principal</a>
             <button class="btn btn-save" onclick="saveData()">💾 Enregistrer</button>
             <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
         </div>
@@ -307,6 +314,8 @@
 
     window.onload = function() {
         const selectDuration = document.getElementById('tpDuration');
+        opCounter = document.querySelectorAll('#opBody tr').length;
+        if (selectDuration.options.length) return; // fiche déjà enregistrée
         for (let minutes = 30; minutes <= 480; minutes += 30) {
             let hours = Math.floor(minutes / 60);
             let mins = minutes % 60;
@@ -354,16 +363,57 @@
 
     function addOpRow() {
         opCounter++;
+        const imgButton = '<button type="button" class="btn btn-img no-print">📷 Image</button>';
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td style="text-align: center; font-weight: bold;">${opCounter}</td>
-            <td><input type="text" placeholder="Phase..."></td>
-            <td><textarea rows="2" placeholder="Opérations..."></textarea></td>
-            <td><textarea rows="2" placeholder="Moyens..."></textarea></td>
-            <td><textarea rows="2" placeholder="Vérification..."></textarea></td>
+            <td><input type="text" placeholder="Phase...">${imgButton}</td>
+            <td><textarea rows="2" placeholder="Opérations..."></textarea>${imgButton}</td>
+            <td><textarea rows="2" placeholder="Moyens..."></textarea>${imgButton}</td>
+            <td><textarea rows="2" placeholder="Vérification..."></textarea>${imgButton}</td>
             <td class="no-print" style="text-align: center;"><button class="btn btn-remove" onclick="this.closest('tr').remove()">X</button></td>
         `;
         document.getElementById('opBody').appendChild(tr);
+    }
+
+    // Ajout et suppression d'images dans le mode opératoire
+    document.addEventListener('click', function(e) {
+        const addBtn = e.target.closest('.btn-img');
+        if (addBtn) {
+            const cell = addBtn.closest('td');
+            const picker = document.createElement('input');
+            picker.type = 'file';
+            picker.accept = 'image/*';
+            picker.onchange = () => insertImage(cell, picker.files[0]);
+            picker.click();
+        }
+        const delBtn = e.target.closest('.btn-img-del');
+        if (delBtn) delBtn.parentElement.remove();
+    });
+
+    // L'image est réduite pour que la fiche reste légère
+    function insertImage(cell, file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function() {
+            const scale = Math.min(1, 700 / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const box = document.createElement('div');
+            box.className = 'op-img';
+            box.innerHTML = '<img alt="Illustration"><button type="button" class="btn btn-remove btn-img-del no-print">X</button>';
+            box.querySelector('img').src = canvas.toDataURL('image/jpeg', 0.8);
+            cell.appendChild(box);
+            URL.revokeObjectURL(url);
+        };
+        img.onerror = () => alert("❌ Ce fichier n'est pas une image lisible (essayez en JPG ou PNG).");
+        img.src = url;
     }
 
     function addResultRow() {
