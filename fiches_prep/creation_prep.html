@@ -207,6 +207,26 @@
       .btn-home, .btn-print, .btn-save, .btn-add, .col-action, .checkboxes-dropdown { display: none !important; }
     }
   </style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap");
+@media screen{
+body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(#c3cedb 1px,transparent 1px) 0 0/18px 18px}
+.btn,.btn-action,input,select,textarea{font-family:Barlow,system-ui,sans-serif}
+.btn{border-radius:10px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+}
+@media screen{
+.container{border-radius:18px}
+.header-banner{background:#16253d;flex-wrap:wrap;gap:16px;border-bottom:10px solid transparent;border-image:repeating-linear-gradient(135deg,#facc15 0 14px,#16253d 14px 28px) 10;border-radius:0}
+.header-title-group h1{font:700 32px "Barlow Condensed",sans-serif;background:none;-webkit-text-fill-color:#fff;text-transform:none}
+.header-title-group p{color:#cbd5e1}
+.field-card{border-width:0 0 0 7px;border-radius:12px}
+.field-card label{font-size:14px;text-transform:none;letter-spacing:0}
+th{font-size:13px;text-transform:none;letter-spacing:0}
+}
+@media screen and (max-width:900px){.col-3{grid-column:span 6}.container{padding:16px}.table-container{overflow-x:auto}table{min-width:900px}}
+</style>
 </head>
 <body>
 

@@ -193,6 +193,41 @@
             .actions-bar, .no-print { display: none !important; }
         }
     </style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap");
+@media screen{
+body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(#c3cedb 1px,transparent 1px) 0 0/18px 18px}
+.btn,.btn-action,input,select,textarea{font-family:Barlow,system-ui,sans-serif}
+.btn{border-radius:10px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+}
+#mainContainer:has(#atelierTheme option[value="menuiserie"]:checked){--m:#9a5b1e}
+#mainContainer:has(#atelierTheme option[value="maconnerie"]:checked){--m:#c2410c}
+#mainContainer:has(#atelierTheme option[value="plomberie"]:checked){--m:#0369a1}
+#mainContainer:has(#atelierTheme option[value="electricite"]:checked){--m:#a16207}
+#mainContainer:has(#atelierTheme option[value="finition"]:checked){--m:#be185d}
+#mainContainer:has(#atelierTheme option[value="ere"]:checked){--m:#047857}
+*{box-sizing:border-box}
+.op-img img{border:2px solid #cbd5e1;border-radius:10px;padding:4px;background:#fff;max-height:150px;cursor:zoom-in}
+.op-img.grand img{max-height:320px;cursor:zoom-out}
+@media screen{
+#mainContainer{--m:#16253d;border-radius:18px}
+.tp-title{background:var(--m);font:700 24px "Barlow Condensed",sans-serif}
+.header-table{border:3px solid var(--m);border-radius:14px}
+.trade-icon{background:#fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center}
+.section-box{border-width:0 0 0 8px;border-radius:14px;box-shadow:0 2px 10px rgba(15,23,42,.09)}
+.section-title{font-size:18px;text-transform:none}
+.op-table th{background:#16253d;color:#fff}
+.btn-img{display:flex;width:100%;justify-content:center;margin-top:8px;padding:12px;font-size:13px;background:#f8fafc;color:#475569;border:2px dashed #94a3b8;box-shadow:none}
+.btn-img:hover{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+td:has(.op-img) .btn-img{padding:3px;border:0;background:none;font-size:12px}
+.op-img{margin-top:8px}
+.op-img .btn-img-del{top:-8px;right:-4px;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #fff;justify-content:center}
+.op-table{display:table}
+}
+@media screen and (max-width:800px){#opModeSection,#resultsTable{overflow-x:auto}.op-table{min-width:700px}}
+</style>
 </head>
 <body>
 
@@ -374,7 +409,7 @@
 
     function addOpRow() {
         opCounter++;
-        const imgButton = '<button type="button" class="btn btn-img no-print">📷 Image</button>';
+        const imgButton = '<button type="button" class="btn btn-img no-print">📷 Ajouter une photo</button>';
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td style="text-align: center; font-weight: bold;">${opCounter}</td>
@@ -441,6 +476,18 @@
         });
     });
     window.addEventListener('afterprint', () => document.querySelectorAll('.print-text').forEach(el => el.remove()));
+
+    // Glisser-déposer une image dans une case ; clic sur une image pour l'agrandir
+    document.addEventListener('dragover', e => { if (e.target.closest('#opBody td')) e.preventDefault(); });
+    document.addEventListener('drop', e => {
+        const cell = e.target.closest('#opBody td');
+        if (!cell || !cell.querySelector('.btn-img')) return;
+        e.preventDefault();
+        insertImage(cell, e.dataTransfer.files[0]);
+    });
+    document.addEventListener('click', e => {
+        if (e.target.matches('.op-img img')) e.target.parentElement.classList.toggle('grand');
+    });
 
     function addResultRow() {
         const tr = document.createElement('tr');
