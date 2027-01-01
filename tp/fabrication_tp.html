@@ -176,7 +176,17 @@
         .btn-img { background: #64748b; padding: 4px 8px; font-size: 11px; margin-top: 4px; }
         .op-table td { vertical-align: top; }
 
+        .print-only, .print-text { display: none; }
+        @page { size: A4 portrait; margin: 10mm; }
+        @page modeop { size: A4 landscape; margin: 10mm; }
+
         @media print {
+            /* Le mode opératoire part sur sa propre page, en paysage */
+            #opModeSection { page: modeop; break-before: page; border: none; background: none; padding: 0; margin: 0; }
+            .print-only { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+            #opModeSection .op-table th, #opModeSection .op-table td { font-size: 15px; }
+            #opModeSection input[type="text"], #opModeSection textarea { display: none; }
+            .print-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
             .op-table tr { break-inside: avoid; }
             body { background: white !important; padding: 0; }
             .container { border: none; box-shadow: none; width: 100%; max-width: 100%; padding: 0; }
@@ -287,6 +297,7 @@
     </div>
 
     <div class="section-box box-op" id="opModeSection">
+        <div class="print-only" id="opPrintHeader"></div>
         <div class="section-title">
             <span>🛠️ Mode Opératoire</span>
             <button class="btn btn-add no-print" onclick="addOpRow()">+ Phase</button>
@@ -415,6 +426,21 @@
         img.onerror = () => alert("❌ Ce fichier n'est pas une image lisible (essayez en JPG ou PNG).");
         img.src = url;
     }
+
+    // À l'impression : les champs sont recopiés en texte pour que rien ne soit coupé
+    window.addEventListener('beforeprint', function() {
+        document.querySelectorAll('.print-text').forEach(el => el.remove());
+        const val = id => document.getElementById(id).value;
+        document.getElementById('opPrintHeader').textContent =
+            `TP n° ${val('tpNumber')} : ${val('tpSubject')}    Élève : ${val('studentName')}`;
+        document.querySelectorAll('#opBody input[type="text"], #opBody textarea').forEach(field => {
+            const text = document.createElement('div');
+            text.className = 'print-text';
+            text.textContent = field.value;
+            field.after(text);
+        });
+    });
+    window.addEventListener('afterprint', () => document.querySelectorAll('.print-text').forEach(el => el.remove()));
 
     function addResultRow() {
         const tr = document.createElement('tr');
