@@ -185,7 +185,7 @@
             #opModeSection { page: modeop; break-before: page; border: none; background: none; padding: 0; margin: 0; }
             .print-only { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
             #opModeSection .op-table th, #opModeSection .op-table td { font-size: 15px; }
-            #opModeSection input[type="text"], #opModeSection textarea { display: none; }
+            
             .print-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
             .op-table tr { break-inside: avoid; }
             body { background: white !important; padding: 0; }
@@ -195,7 +195,7 @@
     </style>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap");
-@media screen{
+@media screen, print{
 body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(#c3cedb 1px,transparent 1px) 0 0/18px 18px}
 .btn,.btn-action,input,select,textarea{font-family:Barlow,system-ui,sans-serif}
 .btn{border-radius:10px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
@@ -211,7 +211,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(
 *{box-sizing:border-box}
 .op-img img{border:2px solid #cbd5e1;border-radius:10px;padding:4px;background:#fff;max-height:150px;cursor:zoom-in}
 .op-img.grand img{max-height:320px;cursor:zoom-out}
-@media screen{
+@media screen, print{
 #mainContainer{--m:#16253d;border-radius:18px}
 .tp-title{background:var(--m);font:700 24px "Barlow Condensed",sans-serif}
 .header-table{border:3px solid var(--m);border-radius:14px}
@@ -227,6 +227,18 @@ td:has(.op-img) .btn-img{padding:3px;border:0;background:none;font-size:12px}
 .op-table{display:table}
 }
 @media screen and (max-width:800px){#opModeSection,#resultsTable{overflow-x:auto}.op-table{min-width:700px}}
+</style>
+<style>
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.btn,.btn-home,.btn-print,.btn-save,.btn-add,.btn-delete,.btn-img,.btn-img-del,.col-action,.checkboxes-dropdown,.select-box>span:last-child{display:none!important}
+.print-hide{display:none!important}
+.print-text{display:block;white-space:pre-wrap;overflow-wrap:break-word;line-height:1.35;min-height:1.35em}
+body{background:#fff!important;padding:0!important}
+.container,#mainContainer{max-width:100%!important;width:100%!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+.table-container{overflow:visible!important;box-shadow:none!important}
+tr{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -462,20 +474,6 @@ td:has(.op-img) .btn-img{padding:3px;border:0;background:none;font-size:12px}
         img.src = url;
     }
 
-    // À l'impression : les champs sont recopiés en texte pour que rien ne soit coupé
-    window.addEventListener('beforeprint', function() {
-        document.querySelectorAll('.print-text').forEach(el => el.remove());
-        const val = id => document.getElementById(id).value;
-        document.getElementById('opPrintHeader').textContent =
-            `TP n° ${val('tpNumber')} : ${val('tpSubject')}    Élève : ${val('studentName')}`;
-        document.querySelectorAll('#opBody input[type="text"], #opBody textarea').forEach(field => {
-            const text = document.createElement('div');
-            text.className = 'print-text';
-            text.textContent = field.value;
-            field.after(text);
-        });
-    });
-    window.addEventListener('afterprint', () => document.querySelectorAll('.print-text').forEach(el => el.remove()));
 
     // Glisser-déposer une image dans une case ; clic sur une image pour l'agrandir
     document.addEventListener('dragover', e => { if (e.target.closest('#opBody td')) e.preventDefault(); });
@@ -602,5 +600,29 @@ td:has(.op-img) .btn-img{padding:3px;border:0;background:none;font-size:12px}
     }
 </script>
 
+<script id="impression">
+window.addEventListener('beforeprint', () => {
+  nettoyerImpression();
+  const champs = [...document.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea, select')]
+    .filter(c => !c.closest('.no-print, .checkboxes-dropdown, .col-action') && getComputedStyle(c).display !== 'none');
+  champs.forEach(c => {
+    let v = c.value;
+    if (c.tagName === 'SELECT') v = c.value ? c.options[c.selectedIndex].text : '';
+    if (c.type === 'date') v = v.split('-').reverse().join('/');
+    const d = document.createElement('div');
+    d.className = 'print-text';
+    d.textContent = v;
+    c.after(d);
+    c.classList.add('print-hide');
+  });
+  const titre = document.getElementById('opPrintHeader');
+  if (titre) titre.textContent = `TP n° ${document.getElementById('tpNumber').value} : ${document.getElementById('tpSubject').value}    Élève : ${document.getElementById('studentName').value}`;
+});
+window.addEventListener('afterprint', nettoyerImpression);
+function nettoyerImpression() {
+  document.querySelectorAll('.print-text').forEach(e => e.remove());
+  document.querySelectorAll('.print-hide').forEach(e => e.classList.remove('print-hide'));
+}
+</script>
 </body>
 </html>

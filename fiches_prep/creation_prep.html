@@ -199,24 +199,17 @@
     }
     .prof-other-input { margin-top: 6px; display: none; }
 
-    @media print {
-      body { background: white; padding: 0; }
-      .container { box-shadow: none; padding: 0; max-width: 100%; border: none; }
-      .header-banner { background: none !important; color: black !important; padding: 0 0 15px 0; border-bottom: 2px solid #0f172a; box-shadow: none; margin-bottom: 15px; }
-      .header-title-group h1 { background: none; -webkit-text-fill-color: #0f172a; color: #0f172a; }
-      .btn-home, .btn-print, .btn-save, .btn-add, .col-action, .checkboxes-dropdown { display: none !important; }
-    }
   </style>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap");
-@media screen{
+@media screen, print{
 body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(#c3cedb 1px,transparent 1px) 0 0/18px 18px}
 .btn,.btn-action,input,select,textarea{font-family:Barlow,system-ui,sans-serif}
 .btn{border-radius:10px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
 .btn:active{transform:translateY(2px);box-shadow:none}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 }
-@media screen{
+@media screen, print{
 .container{border-radius:18px}
 .header-banner{background:#16253d;flex-wrap:wrap;gap:16px;border-bottom:10px solid transparent;border-image:repeating-linear-gradient(135deg,#facc15 0 14px,#16253d 14px 28px) 10;border-radius:0}
 .header-title-group h1{font:700 32px "Barlow Condensed",sans-serif;background:none;-webkit-text-fill-color:#fff;text-transform:none}
@@ -226,6 +219,26 @@ body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(
 th{font-size:13px;text-transform:none;letter-spacing:0}
 }
 @media screen and (max-width:900px){.col-3{grid-column:span 6}.container{padding:16px}.table-container{overflow-x:auto}table{min-width:900px}}
+</style>
+<style>
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.btn,.btn-home,.btn-print,.btn-save,.btn-add,.btn-delete,.btn-img,.btn-img-del,.col-action,.checkboxes-dropdown,.select-box>span:last-child{display:none!important}
+.print-hide{display:none!important}
+.print-text{display:block;white-space:pre-wrap;overflow-wrap:break-word;line-height:1.35;min-height:1.35em}
+body{background:#fff!important;padding:0!important}
+.container,#mainContainer{max-width:100%!important;width:100%!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+.table-container{overflow:visible!important;box-shadow:none!important}
+tr{break-inside:avoid}
+}
+@media print{
+@page{size:A4 landscape;margin:8mm}
+table{width:100%!important;min-width:0!important}
+th,td{min-width:0!important;padding:5px!important;font-size:11px!important}
+td .print-text{font-size:11px}
+.header-banner{padding:12px 16px!important;margin-bottom:10px!important}
+.field-card{padding:8px 10px!important;break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -248,12 +261,98 @@ th{font-size:13px;text-transform:none;letter-spacing:0}
         <label>Objectif de la séquence (Activités de référence SEGPA)</label>
         <select id="seqObjective">
           <option value="">-- Sélectionnez une activité de référence --</option>
-          <optgroup label="🏠 HABITAT">
-            <option value="Hab_Paroi">Réaliser une paroi secondaire</option>
-            <option value="Hab_Prefab">Fabriquer et installer un élément préfabriqué</option>
+          <optgroup label="🏠 Habitat : clos et couvert">
+            <option value="Réaliser une paroi secondaire (briques creuses, béton cellulaire, blocs béton)">Réaliser une paroi secondaire (briques creuses, béton cellulaire, blocs béton)</option>
+            <option value="Fabriquer et installer un élément préfabriqué">Fabriquer et installer un élément préfabriqué</option>
+            <option value="Réaliser un habillage décoratif en briques ou pierres">Réaliser un habillage décoratif en briques ou pierres</option>
+            <option value="Réaliser un enduit monocouche">Réaliser un enduit monocouche</option>
+            <option value="Réaliser un pavage, un cheminement">Réaliser un pavage, un cheminement</option>
+            <option value="Installer une structure / ossature bois">Installer une structure / ossature bois</option>
+            <option value="Réaliser un bardage extérieur bois">Réaliser un bardage extérieur bois</option>
+            <option value="Installer une structure de façade en profilés et verre">Installer une structure de façade en profilés et verre</option>
+            <option value="Installer des ouvrages annexes de charpente (abris, auvent, balcons)">Installer des ouvrages annexes de charpente (abris, auvent, balcons)</option>
+            <option value="Poser des éléments de couverture et des gouttières">Poser des éléments de couverture et des gouttières</option>
+            <option value="Installer une menuiserie extérieure">Installer une menuiserie extérieure</option>
+            <option value="Installer une fermeture (volets, portails)">Installer une fermeture (volets, portails)</option>
+            <option value="Installer des équipements de protection (rampes, grilles, serrures)">Installer des équipements de protection (rampes, grilles, serrures)</option>
           </optgroup>
-          <optgroup label="🌱 ERE">
-            <option value="ERE_CultiverViv">Cultiver et entretenir</option>
+          <optgroup label="🏠 Habitat : aménagement et finition">
+            <option value="Réaliser une cloison de doublage">Réaliser une cloison de doublage</option>
+            <option value="Réaliser des cloisons de distribution">Réaliser des cloisons de distribution</option>
+            <option value="Installer une menuiserie intérieure">Installer une menuiserie intérieure</option>
+            <option value="Poser des produits d’isolation thermique et de correction acoustique">Poser des produits d’isolation thermique et de correction acoustique</option>
+            <option value="Installer un faux plafond">Installer un faux plafond</option>
+            <option value="Réaliser un habillage mural décoratif">Réaliser un habillage mural décoratif</option>
+            <option value="Poser un parquet ou un revêtement de sol">Poser un parquet ou un revêtement de sol</option>
+            <option value="Poser un carrelage ou de la faïence">Poser un carrelage ou de la faïence</option>
+            <option value="Poser un revêtement de sol souple (moquette)">Poser un revêtement de sol souple (moquette)</option>
+            <option value="Réaliser des aménagements intérieurs (placards, rangements)">Réaliser des aménagements intérieurs (placards, rangements)</option>
+            <option value="Monter, ajuster et installer des mobiliers d’agencement">Monter, ajuster et installer des mobiliers d’agencement</option>
+            <option value="Ajuster et fixer des éléments décoratifs ou de liaison">Ajuster et fixer des éléments décoratifs ou de liaison</option>
+            <option value="Appliquer des revêtements muraux">Appliquer des revêtements muraux</option>
+            <option value="Appliquer des produits de finition et de protection">Appliquer des produits de finition et de protection</option>
+          </optgroup>
+          <optgroup label="🏠 Habitat : équipements techniques">
+            <option value="Installer un réseau fluidique intérieur (eau potable, eaux usées)">Installer un réseau fluidique intérieur (eau potable, eaux usées)</option>
+            <option value="Poser et fixer un équipement sanitaire">Poser et fixer un équipement sanitaire</option>
+            <option value="Équiper et raccorder un équipement sanitaire">Équiper et raccorder un équipement sanitaire</option>
+            <option value="Installer un réseau de canalisations extérieures">Installer un réseau de canalisations extérieures</option>
+            <option value="Installer un réseau électrique intérieur (hors tension)">Installer un réseau électrique intérieur (hors tension)</option>
+            <option value="Poser et raccorder un appareillage électrique (hors tension)">Poser et raccorder un appareillage électrique (hors tension)</option>
+            <option value="Installer un produit domotique (hors tension)">Installer un produit domotique (hors tension)</option>
+          </optgroup>
+          <optgroup label="🌱 ERE : production ornementale">
+            <option value="Multiplier les plantes (semer, diviser, bouturer)">Multiplier les plantes (semer, diviser, bouturer)</option>
+            <option value="Mettre en terre (repiquer, empoter, rempoter)">Mettre en terre (repiquer, empoter, rempoter)</option>
+            <option value="Cultiver et entretenir (arroser, fertiliser, distancer, tuteurer)">Cultiver et entretenir (arroser, fertiliser, distancer, tuteurer)</option>
+            <option value="Préparer des commandes et stocker">Préparer des commandes et stocker</option>
+            <option value="Préparer des compositions florales">Préparer des compositions florales</option>
+            <option value="Participer à la vente (accueillir, conseiller, vendre)">Participer à la vente (accueillir, conseiller, vendre)</option>
+            <option value="Réceptionner, vérifier et mettre en rayon">Réceptionner, vérifier et mettre en rayon</option>
+            <option value="Entretenir les abris de cultures, l’outillage et le matériel">Entretenir les abris de cultures, l’outillage et le matériel</option>
+          </optgroup>
+          <optgroup label="🌱 ERE : production légumière et fruitière">
+            <option value="Multiplier les plantes (semer)">Multiplier les plantes (semer)</option>
+            <option value="Mettre en culture (préparer le sol, repiquer, planter)">Mettre en culture (préparer le sol, repiquer, planter)</option>
+            <option value="Cultiver et entretenir les cultures">Cultiver et entretenir les cultures</option>
+            <option value="Réaliser les travaux hivernaux (tailler, attacher, planter)">Réaliser les travaux hivernaux (tailler, attacher, planter)</option>
+            <option value="Récolter, calibrer, choisir">Récolter, calibrer, choisir</option>
+            <option value="Conditionner (calibrer, choisir, emballer)">Conditionner (calibrer, choisir, emballer)</option>
+            <option value="Transformer les produits">Transformer les produits</option>
+            <option value="Entretenir l’outillage et le matériel">Entretenir l’outillage et le matériel</option>
+          </optgroup>
+          <optgroup label="🌱 ERE : paysage et espaces verts">
+            <option value="Créer et aménager un espace (préparer, tracer, niveler, maçonnerie paysagère, planter)">Créer et aménager un espace (préparer, tracer, niveler, maçonnerie paysagère, planter)</option>
+            <option value="Entretenir un jardin ou un espace collectif (désherber, tailler, tondre, arroser)">Entretenir un jardin ou un espace collectif (désherber, tailler, tondre, arroser)</option>
+            <option value="Gérer les déchets (trier, transformer, évacuer)">Gérer les déchets (trier, transformer, évacuer)</option>
+            <option value="Entretenir l’outillage et le matériel">Entretenir l’outillage et le matériel</option>
+          </optgroup>
+          <optgroup label="🌱 ERE : viticulture et agriculture">
+            <option value="Réaliser les travaux hivernaux de la vigne">Réaliser les travaux hivernaux de la vigne</option>
+            <option value="Réaliser les travaux en vert (rogner, effeuiller, palisser)">Réaliser les travaux en vert (rogner, effeuiller, palisser)</option>
+            <option value="Entretenir les cultures et les supports de culture">Entretenir les cultures et les supports de culture</option>
+            <option value="Élaborer le produit (récolter, vendanger, vinifier)">Élaborer le produit (récolter, vendanger, vinifier)</option>
+            <option value="Entretenir l’outillage et le matériel">Entretenir l’outillage et le matériel</option>
+          </optgroup>
+          <optgroup label="🛒 VDM : vente">
+            <option value="Mettre en œuvre une démarche de vente">Mettre en œuvre une démarche de vente</option>
+            <option value="Encaisser et tenir la caisse">Encaisser et tenir la caisse</option>
+            <option value="Participer à la promotion des ventes">Participer à la promotion des ventes</option>
+          </optgroup>
+          <optgroup label="🛒 VDM : distribution">
+            <option value="Approvisionner le rayon">Approvisionner le rayon</option>
+            <option value="Étiqueter les produits">Étiqueter les produits</option>
+            <option value="Appliquer les règles d’hygiène et de conservation des produits">Appliquer les règles d’hygiène et de conservation des produits</option>
+            <option value="Maintenir le rayon en état de propreté">Maintenir le rayon en état de propreté</option>
+            <option value="Mettre en valeur les produits">Mettre en valeur les produits</option>
+          </optgroup>
+          <optgroup label="🛒 VDM : logistique">
+            <option value="Réaliser l’inventaire">Réaliser l’inventaire</option>
+            <option value="Réceptionner les marchandises">Réceptionner les marchandises</option>
+            <option value="Gérer les stocks">Gérer les stocks</option>
+            <option value="Passer des bons de commande">Passer des bons de commande</option>
+            <option value="Traiter les commandes clients et les expédier">Traiter les commandes clients et les expédier</option>
+            <option value="Entreposer les marchandises">Entreposer les marchandises</option>
           </optgroup>
         </select>
       </div>
@@ -407,8 +506,9 @@ th{font-size:13px;text-transform:none;letter-spacing:0}
     function supprimerLigne(btn) { btn.closest('tr').remove(); }
 
     window.onload = function() {
-      document.getElementById('prepDate').value = new Date().toISOString().split('T')[0];
-      for (let i = 0; i < 3; i++) ajouterLigne();
+      const date = document.getElementById('prepDate');
+      if (!date.getAttribute('value')) date.value = new Date().toISOString().split('T')[0];
+      if (!document.querySelector('#table-body tr')) for (let i = 0; i < 3; i++) ajouterLigne();
     };
 
     async function saveData() {
@@ -499,5 +599,29 @@ th{font-size:13px;text-transform:none;letter-spacing:0}
       }
     }
   </script>
+<script id="impression">
+window.addEventListener('beforeprint', () => {
+  nettoyerImpression();
+  const champs = [...document.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea, select')]
+    .filter(c => !c.closest('.no-print, .checkboxes-dropdown, .col-action') && getComputedStyle(c).display !== 'none');
+  champs.forEach(c => {
+    let v = c.value;
+    if (c.tagName === 'SELECT') v = c.value ? c.options[c.selectedIndex].text : '';
+    if (c.type === 'date') v = v.split('-').reverse().join('/');
+    const d = document.createElement('div');
+    d.className = 'print-text';
+    d.textContent = v;
+    c.after(d);
+    c.classList.add('print-hide');
+  });
+  const titre = document.getElementById('opPrintHeader');
+  if (titre) titre.textContent = `TP n° ${document.getElementById('tpNumber').value} : ${document.getElementById('tpSubject').value}    Élève : ${document.getElementById('studentName').value}`;
+});
+window.addEventListener('afterprint', nettoyerImpression);
+function nettoyerImpression() {
+  document.querySelectorAll('.print-text').forEach(e => e.remove());
+  document.querySelectorAll('.print-hide').forEach(e => e.classList.remove('print-hide'));
+}
+</script>
 </body>
 </html>
