@@ -470,8 +470,8 @@ td .print-text{font-size:11px}
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td class="col-duree-prevue"><select class="select-duree">${optionsDureeHtml}</select></td>
-        <td class="col-duree-eff"><input type="text" placeholder="ex: 10m"></td>
-        <td class="col-phases"><input type="text" placeholder="ex: Lancement"></td>
+        <td class="col-duree-eff"><textarea rows="2" placeholder="ex: 10m"></textarea></td>
+        <td class="col-phases"><textarea rows="2" placeholder="ex: Lancement"></textarea></td>
         <td class="col-prof">
           <select onchange="gererProfOption(this)">
             <option value="">-- Activité --</option>
@@ -606,7 +606,7 @@ window.addEventListener('beforeprint', () => {
     .filter(c => !c.closest('.no-print, .checkboxes-dropdown, .col-action') && getComputedStyle(c).display !== 'none');
   champs.forEach(c => {
     let v = c.value;
-    if (c.tagName === 'SELECT') v = c.value ? c.options[c.selectedIndex].text : '';
+    if (c.tagName === 'SELECT') v = c.value && c.value !== 'Autre' ? c.options[c.selectedIndex].text : '';
     if (c.type === 'date') v = v.split('-').reverse().join('/');
     const d = document.createElement('div');
     d.className = 'print-text';
@@ -622,6 +622,20 @@ function nettoyerImpression() {
   document.querySelectorAll('.print-text').forEach(e => e.remove());
   document.querySelectorAll('.print-hide').forEach(e => e.classList.remove('print-hide'));
 }
+</script>
+<style>
+.print-text{display:none}
+textarea{overflow:hidden;resize:none;width:100%;box-sizing:border-box}
+@media print{.print-text{display:block}}
+</style>
+<script id="cases-auto">
+function ajusterCase(t){ if(!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
+const ajusterTout=()=>document.querySelectorAll('textarea').forEach(ajusterCase);
+document.addEventListener('input',e=>{ if(e.target.tagName==='TEXTAREA') ajusterCase(e.target); });
+document.addEventListener('change',ajusterTout);
+window.addEventListener('load',ajusterTout);
+window.addEventListener('resize',ajusterTout);
+window.addEventListener('afterprint',ajusterTout);
 </script>
 </body>
 </html>
