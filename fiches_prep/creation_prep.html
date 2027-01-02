@@ -569,7 +569,7 @@ td .print-text{font-size:11px}
 
       try {
         let sha = null;
-        const getRes = await fetch(apiUrl, { headers: { 'Authorization': `token ${token}` } });
+        const getRes = await fetch(apiUrl, { cache: 'no-store', headers: { 'Authorization': `token ${token}` } });
         if (getRes.ok) {
           const fileInfo = await getRes.json();
           sha = fileInfo.sha;

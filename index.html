@@ -312,7 +312,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(
         const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${dossierPath}`;
 
         try {
-            const response = await fetch(apiUrl);
+            const response = await fetch(apiUrl, { cache: 'no-store' });
             if (!response.ok) {
                 if (response.status === 404) {
                     listContainer.innerHTML = "<li><em>Ce dossier est vide ou n'a pas encore été créé sur GitHub. Vous pouvez y envoyer votre premier fichier.</em></li>";
@@ -328,7 +328,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(
             files.forEach(file => {
                 if (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.docx')) {
                     count++;
-                    const viewUrl = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${file.path}`;
+                    const viewUrl = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${file.path}?v=${Date.now()}`;
 
                     let icone = "📄";
                     if (file.name.endsWith('.pdf')) icone = "📕";
@@ -434,6 +434,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:#dfe6ee radial-gradient(
             try {
                 let sha = null;
                 const getRes = await fetch(apiUrl, {
+                    cache: 'no-store',
                     headers: { 'Authorization': `token ${token}` }
                 });
                 if (getRes.ok) {
